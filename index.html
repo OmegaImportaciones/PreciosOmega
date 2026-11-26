@@ -2,301 +2,194 @@
 <html lang="es">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Mayoristas · Omega Importaciones</title>
 
-    <!-- META -->
-    <meta charset="UTF-8" />
+    <!-- Que no aparezca en Google ni en vistas previas -->
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#0b0b0c">
 
-    <!-- THEME INIT (evita parpadeo de tema equivocado al cargar) -->
-    <script>
-        (function () {
-            try {
-                if (localStorage.getItem('omega-theme') === 'dark') {
-                    document.documentElement.setAttribute('data-theme', 'dark');
-                    var m = document.querySelector('meta[name="theme-color"]');
-                    if (m) m.setAttribute('content', '#000000');
-                }
-            } catch (e) { }
-        })();
-    </script>
+    <link rel="icon" href="./img/omega-icon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="./img/omega-icon-180.png">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-
-    <title>
-        OMEGA IMPORTACIONES
-    </title>
-
-    <meta name="description" content="Tecnología, gadgets y accesorios premium." />
-
-    <meta name="theme-color" content="#ffffff" />
-
-    <meta name="robots" content="index, follow" />
-
-
-    <!-- CANONICAL -->
-    <link rel="canonical" href="https://omegaimportaciones.github.io/Omega/" />
-
-
-    <!-- OPEN GRAPH -->
-    <meta property="og:title" content="OMEGA IMPORTACIONES">
-
-    <meta property="og:description" content="Tecnología, gadgets y accesorios premium.">
-
-    <meta property="og:image" content="https://omegaimportaciones.github.io/Omega/img/logo.png">
-
-    <meta property="og:url" content="https://omegaimportaciones.github.io/Omega/">
-
-    <meta property="og:site_name" content="OMEGA IMPORTACIONES">
-
-    <meta property="og:type" content="website">
-
-    <meta property="og:locale" content="es_BO">
-
-
-    <!-- TWITTER -->
-    <meta name="twitter:card" content="summary_large_image">
-
-    <meta name="twitter:title" content="OMEGA IMPORTACIONES">
-
-    <meta name="twitter:description" content="Tecnología, gadgets y accesorios premium.">
-
-    <meta name="twitter:image" content="https://omegaimportaciones.github.io/Omega/img/logo.png">
-
-
-    <!-- FAVICON -->
-    <link rel="icon" href="./img/favicon.png" type="image/png">
-
-
-    <!-- PRELOAD -->
-    <link rel="preload" as="image" href="./img/logo.png">
-
-
-    <!-- GOOGLE ANALYTICS -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PNVK91HBNP">
-    </script>
-
-    <script>
-
-        window.dataLayer =
-            window.dataLayer || [];
-
-        function gtag() {
-
-            dataLayer.push(arguments);
-
-        }
-
-        gtag(
-            'js',
-            new Date()
-        );
-
-        gtag(
-            'config',
-            'G-PNVK91HBNP',
-            {
-                page_title:
-                    document.title,
-
-                page_location:
-                    window.location.href
-            }
-        );
-
-    </script>
-
-
-    <!-- FONTS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="./css/global.css?v=3" />
-
+    <link rel="stylesheet" href="./css/main.css?v=8">
 </head>
 
-<body class="has-fab">
+<body>
 
-    <!-- THEME TOGGLE -->
-    <button id="themeToggleButton" class="theme-toggle" type="button" aria-pressed="false"
-        aria-label="Cambiar a modo oscuro">
+    <!-- ACCESO (se muestra sin sesión) -->
+    <section class="gate" id="gate" hidden>
+        <form class="gate-card" id="gateForm" novalidate>
+            <img class="gate-logo" src="./img/omega-icon.svg" alt="" width="56" height="56">
+            <p class="gate-brand">Omega Importaciones</p>
+            <h1>Precios para mayoristas</h1>
+            <p class="gate-text">Ingresa la contraseña que te compartimos.</p>
+            <label class="visually-hidden" for="gatePass">Contraseña</label>
+            <input id="gatePass" class="field" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Contraseña">
+            <p class="gate-error" id="gateError" role="alert" hidden></p>
+            <button type="submit" class="button button--red" id="gateSubmit">Entrar</button>
+            <a class="gate-link" id="gateAccess" target="_blank" rel="noopener">¿Aún no eres mayorista? Escríbenos</a>
+            <a class="gate-link" id="gateStore">Ir a la tienda (compras por unidad)</a>
+        </form>
+    </section>
 
-        <span class="theme-toggle-icon">
-            🌙
-        </span>
+    <!-- LISTA (se muestra con sesión) -->
+    <div class="app" id="app" hidden>
 
-    </button>
+        <header class="top">
+            <div class="top-brand">
+                <img src="./img/omega-icon.svg" alt="" width="34" height="34">
+                <div>
+                    <strong>Omega<span class="hide-sm"> Importaciones</span></strong>
+                    <span>Mayoristas</span>
+                </div>
+            </div>
+            <div class="top-actions">
+                <button type="button" class="button button--red button--small" id="exportOpen" aria-label="Descargar lista de precios en PDF o Excel">
+                    <span aria-hidden="true">⤓</span><span>Lista</span>
+                </button>
+                <button type="button" class="button button--ghost button--small" id="logout">Salir</button>
+            </div>
+        </header>
 
-    <main class="container">
+        <p class="info" id="info"></p>
 
-        <!-- LOGO -->
-        <div class="logo-frame">
-            <img src="./img/logo.png" alt="Omega Importaciones" class="logo" draggable="false">
+        <div class="tools">
+            <label class="visually-hidden" for="search">Buscar</label>
+            <input id="search" class="field field--search" type="search" placeholder="Buscar por nombre o código" autocomplete="off" enterkeyhint="search">
+            <div class="tools-row">
+                <div class="chips" id="chips" role="tablist" aria-label="Filtrar"></div>
+                <label class="visually-hidden" for="sort">Ordenar</label>
+                <select id="sort" class="field field--select">
+                    <option value="nombre">Nombre A-Z</option>
+                    <option value="precio-asc">Precio menor</option>
+                    <option value="precio-desc">Precio mayor</option>
+                </select>
+            </div>
         </div>
 
+        <main>
+            <p class="count" id="count" aria-live="polite"></p>
+            <ul class="list" id="list"></ul>
+            <button type="button" class="button button--ghost button--block" id="more" hidden>Mostrar más</button>
+            <p class="empty" id="empty" hidden>No encontramos productos con esa búsqueda.</p>
+        </main>
 
-        <!-- OPEN IN BROWSER -->
-        <section id="openBrowserContainer">
+        <!-- Barra del pedido -->
+        <button type="button" class="order-bar" id="orderBar" hidden>
+            <span class="order-bar-count" id="orderBarCount">0</span>
+            <span>Ver pedido</span>
+            <strong id="orderBarTotal">Bs 0</strong>
+        </button>
 
-            <button id="openBrowserButton" class="main-button" onclick="
-                    gtag(
-                        'event',
-                        'click_open_browser',
-                        {
-                            page: 'index',
-                            button: 'open_browser'
-                        }
-                    );
-                ">
+        <!-- Panel del pedido -->
+        <div class="sheet" id="sheet" aria-hidden="true">
+            <div class="sheet-backdrop" data-close></div>
+            <section class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+                <header class="sheet-head">
+                    <h2 id="sheetTitle">Pedido mayorista</h2>
+                    <button type="button" class="icon-button" data-close aria-label="Cerrar">✕</button>
+                </header>
+                <ul class="sheet-lines" id="sheetLines"></ul>
+                <footer class="sheet-foot">
+                    <label class="sheet-label" for="buyer">Tu nombre o negocio</label>
+                    <input id="buyer" class="field" type="text" autocomplete="organization" placeholder="Ej. Tienda El Rayo">
+                    <div class="sheet-total"><span>Total</span><strong id="sheetTotal">Bs 0</strong></div>
+                    <a class="button button--whatsapp button--block" id="send" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+                    <button type="button" class="button button--ghost button--block" id="sharePdf">Compartir pedido en PDF</button>
+                    <p class="sheet-hint">El PDF se comparte desde el menú del celular: elige WhatsApp y el chat de Omega. También te sirve como copia.</p>
+                    <button type="button" class="text-button" id="clear">Vaciar pedido</button>
+                </footer>
+            </section>
+        </div>
 
-                <span class="emoji-icon">
-                    🌐
-                </span>
+        <!-- Descargar lista de precios -->
+        <div class="export" id="export" aria-hidden="true">
+            <div class="sheet-backdrop" data-xclose></div>
+            <section class="export-panel" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+                <header class="sheet-head">
+                    <h2 id="exportTitle">Descargar lista de precios</h2>
+                    <button type="button" class="icon-button" id="exportClose" data-xclose aria-label="Cerrar">✕</button>
+                </header>
+                <div class="export-body">
+                    <fieldset class="export-scope">
+                        <legend class="sheet-label">Qué productos</legend>
+                        <label class="radio"><input type="radio" name="exportScope" value="all" checked><span>Toda la lista (<span id="exportAllCount">0</span>)</span></label>
+                        <label class="radio" id="exportViewRow" hidden><input type="radio" name="exportScope" value="view"> <span id="exportViewLabel"></span></label>
+                    </fieldset>
 
-                <span>
-                    Abrir en navegador
-                </span>
+                    <label class="sheet-label" for="exportBuyer">Tu nombre o negocio <span class="muted">(opcional, sale en el archivo)</span></label>
+                    <input id="exportBuyer" class="field" type="text" autocomplete="organization" placeholder="Ej. Tienda El Rayo">
 
-            </button>
+                    <div class="export-formats">
+                        <button type="button" class="format" data-export="pdf">
+                            <strong>PDF</strong>
+                            <span>Para ver, imprimir o enviar. Ordenado por secciones.</span>
+                        </button>
+                        <button type="button" class="format" data-export="excel">
+                            <strong>Excel</strong>
+                            <span>Para armar tu pedido: escribe cantidades y se calcula el total.</span>
+                        </button>
+                    </div>
 
-        </section>
-
-
-        <!-- CATALOGO (PREVIEW) -->
-        <section class="carousel-section" id="catalogSection">
-
-            <div class="section-title">
-
-                🛒 Catálogo
-
-            </div>
-
-
-            <!-- CATALOG WRAPPER -->
-            <div class="carousel-wrapper" id="catalogWrapper">
-
-                <!-- CATALOG SLIDER -->
-                <div class="carousel-track" id="catalogContainer">
+                    <p class="export-status" id="exportStatus" role="status"></p>
+                    <p class="export-note">Los precios son los de la fecha de actualización. Antes de pedir, revisa que tu lista sea la más reciente.</p>
                 </div>
+            </section>
+        </div>
 
+        <!-- Foto ampliada -->
+        <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Foto del producto" aria-hidden="true">
+            <div class="viewer-head">
+                <button type="button" class="icon-button" id="viewerClose" data-vclose aria-label="Cerrar">✕</button>
             </div>
-
-
-            <!-- VER CATALOGO COMPLETO -->
-            <a href="./pages/catalogo.html" class="carousel-more-link" onclick="
-                    gtag(
-                        'event',
-                        'click_ver_catalogo_completo',
-                        {
-                            page: 'index',
-                            button: 'ver_catalogo_completo'
-                        }
-                    );
-                ">
-
-                Ver catálogo completo →
-
-            </a>
-
-        </section>
-
-    </main>
-
-
-    <!-- FLOATING ACTIONS -->
-    <div class="fab-stack" role="navigation" aria-label="Contacto y redes">
-
-        <!-- UBICACION -->
-        <a href="./pages/ubicacion.html" class="fab-button fab-location" aria-label="Cómo llegar" onclick="
-                gtag(
-                    'event',
-                    'click_ubicacion',
-                    {
-                        page: 'index',
-                        button: 'ubicacion'
-                    }
-                );
-            ">
-
-            <span class="fab-emoji">
-                📍
-            </span>
-
-        </a>
-
-
-        <!-- TIKTOK -->
-        <a href="https://www.tiktok.com/@omegaimportaciones" target="_blank" rel="noopener noreferrer"
-            class="fab-button fab-tiktok" aria-label="TikTok" onclick="
-                gtag(
-                    'event',
-                    'click_tiktok',
-                    {
-                        page: 'index',
-                        button: 'tiktok'
-                    }
-                );
-            ">
-
-            <img src="./img/t_logo.png" alt="" class="fab-icon" draggable="false">
-
-        </a>
-
-
-        <!-- FACEBOOK -->
-        <a href="https://www.facebook.com/share/1AATCSwqwf/?mibextid=wwXIfr" target="_blank"
-            rel="noopener noreferrer" class="fab-button fab-facebook" aria-label="Facebook" onclick="
-                gtag(
-                    'event',
-                    'click_facebook',
-                    {
-                        page: 'index',
-                        button: 'facebook'
-                    }
-                );
-            ">
-
-            <img src="./img/f_logo.png" alt="" class="fab-icon" draggable="false">
-
-        </a>
-
-
-        <!-- WHATSAPP -->
-        <a href="https://wa.me/59164216262?text=Hola,%20quiero%20información%20sobre%20sus%20productos"
-            target="_blank" rel="noopener noreferrer" class="fab-button fab-whatsapp" aria-label="WhatsApp"
-            onclick="
-                gtag(
-                    'event',
-                    'click_whatsapp',
-                    {
-                        page: 'index',
-                        button: 'whatsapp'
-                    }
-                );
-            ">
-
-            <img src="./img/w_logo.png" alt="" class="fab-icon" draggable="false">
-
-        </a>
+            <div class="viewer-stage" id="viewerStage">
+                <button type="button" class="icon-button viewer-arrow viewer-arrow--prev" id="viewerPrev" aria-label="Foto anterior">‹</button>
+                <div class="viewer-photo"><img id="viewerImg" alt=""></div>
+                <button type="button" class="icon-button viewer-arrow viewer-arrow--next" id="viewerNext" aria-label="Foto siguiente">›</button>
+            </div>
+            <div class="viewer-dots" id="viewerDots"></div>
+            <div class="viewer-info">
+                <div>
+                    <p class="row-name" id="viewerName"></p>
+                    <p class="row-meta" id="viewerMeta"></p>
+                    <p class="row-price" id="viewerPrice"></p>
+                </div>
+                <div id="viewerAction"></div>
+            </div>
+        </div>
 
     </div>
 
+    <p class="loading" id="loading">Cargando…</p>
 
-    <!-- SCRIPTS -->
-    <script src="./js/openBrowser.js">
-    </script>
-
-    <script src="./js/background.js">
-    </script>
-
-    <script src="./js/catalogPreview.js">
-    </script>
-
-    <script src="./js/themeToggle.js">
-    </script>
+    <!-- Módulos (el orden importa) -->
+    <script src="./js/config.js"></script>
+    <script src="./js/vault.js"></script>
+    <script src="./js/utils.js"></script>
+    <script src="./js/search.js"></script>
+    <script src="./js/data.js"></script>
+    <script src="./js/order.js"></script>
+    <script src="./js/gate.js"></script>
+    <script src="./js/list.js"></script>
+    <script src="./js/sheet.js"></script>
+    <script src="./js/viewer.js"></script>
+    <script src="./js/toast.js"></script>
+    <script src="./js/qty.js"></script>
+    <script src="./js/export/sections.js"></script>
+    <script src="./js/export/prices.js"></script>
+    <script src="./js/export/pdf.js"></script>
+    <script src="./js/export/excel.js"></script>
+    <script src="./js/export/orderPdf.js"></script>
+    <script src="./js/export/orderShare.js"></script>
+    <script src="./js/export/menu.js"></script>
+    <script src="./js/app.js"></script>
 
 </body>
 
